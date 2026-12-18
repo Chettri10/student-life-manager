@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-accent="blue">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マルチ言語コーディング＆技術面接道場 Pro — LifeNote macOS Suite</title>
+    <style>
+        /* =========================================================
+           Apple Human Interface Guidelines (macOS Sequoia / Sonoma)
+           ========================================================= */
+        :root {
+            --bg-body: #F2F2F7;
+            --bg-surface: rgba(255, 255, 255, 0.88);
+            --bg-subtle: rgba(118, 118, 128, 0.12);
+            --bg-editor: #0f172a;
+            --bg-gutter: #1e293b;
+            --text-editor: #f8fafc;
+            --text-main: #1C1C1E;
+            --text-sub: #636366;
+            --text-muted: #8E8E93;
+            --border: rgba(60, 60, 67, 0.10);
+            --border-strong: rgba(60, 60, 67, 0.18);
+            --primary: #007AFF;
+            --primary-fg: #ffffff;
+            --accent: #007AFF;
+            --accent-soft: rgba(0, 122, 255, 0.12);
+            --emerald: #34C759;
+            --emerald-soft: rgba(52, 199, 89, 0.14);
+            --violet: #AF52DE;
+            --violet-soft: rgba(175, 82, 222, 0.14);
+            --rose: #FF2D55;
+            --rose-soft: rgba(255, 45, 85, 0.14);
+            --amber: #FF9500;
+            --amber-soft: rgba(255, 149, 0, 0.14);
+            --topbar-bg: rgba(255, 255, 255, 0.75);
+            --radius-xl: 20px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-card: 0 8px 26px -2px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+            --specular: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+            --apple-spring: cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        html[data-theme="dark"] {
+            --bg-body: #000000;
+            --bg-surface: rgba(28, 28, 30, 0.86);
+            --bg-subtle: rgba(118, 118, 128, 0.24);
+            --bg-editor: #090d16;
+            --bg-gutter: #111827;
+            --text-main: #F5F5F7;
+            --text-sub: #AEAEB2;
+            --text-muted: #636366;
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --primary: #0A84FF;
+            --primary-fg: #ffffff;
+            --accent: #0A84FF;
+            --accent-soft: rgba(10, 132, 255, 0.18);
+            --emerald: #30D158;
+            --emerald-soft: rgba(48, 209, 88, 0.16);
+            --violet: #BF5AF2;
+            --violet-soft: rgba(191, 90, 242, 0.16);
+            --rose: #FF375F;
+            --rose-soft: rgba(255, 55, 95, 0.16);
+            --amber: #FF9F0A;
+            --amber-soft: rgba(255, 159, 10, 0.16);
+            --topbar-bg: rgba(28, 28, 30, 0.75);
+            --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.4);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+            --specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+
+        html[data-accent="blue"] { --accent: #007AFF; --primary: #007AFF; }
+        html[data-accent="indigo"] { --accent: #5856D6; --primary: #5856D6; }
+        html[data-accent="emerald"] { --accent: #34C759; --primary: #28CD41; }
+        html[data-accent="violet"] { --accent: #AF52DE; --primary: #AF52DE; }
+        html[data-accent="rose"] { --accent: #FF2D55; --primary: #FF2D55; }
+        html[data-accent="mono"] { --accent: #1C1C1E; --primary: #1C1C1E; }
+        html[data-theme="dark"][data-accent="mono"] { --accent: #F5F5F7; --primary: #48484A; }
+
+        * { box-sizing: border-box; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s var(--apple-spring), color 0.25s var(--apple-spring);
+        }
+
+        .ico {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        /* トップナビバー（Vibrancy ＆ macOSトラフィックライト） */
+        .topbar {
+            height: 60px;
+            background: var(--topbar-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand-nav { display: flex; align-items: center; gap: 12px; }
+        .traffic-lights {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 4px;
+            padding-right: 12px;
+            border-right: 1px solid var(--border-strong);
+        }
+        .tl-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 0.5px solid rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.15s var(--apple-spring), filter 0.15s;
+        }
+        .tl-dot:hover { transform: scale(1.18); filter: brightness(0.95); }
+        .tl-close { background: #FF5F56; }
+        .tl-min { background: #FFBD2E; }
+        .tl-max { background: #27C93F; }
+
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.25), inset 0 1px 0 rgba(255,255,255,0.35);
+        }
+
+        .btn-sub {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm), var(--specular);
+            transition: all 0.18s var(--apple-spring);
+            white-space: nowrap;
+        }
+        .btn-sub:hover { background: var(--bg-subtle); transform: translateY(-1px); }
+        .btn-sub:active { transform: scale(0.96); }
+        .btn-sub.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.24), inset 0 1px 0 rgba(255,255,255,0.25);
+        }
+
+        .btn-run {
+            background: var(--emerald);
+            color: #ffffff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(52, 199, 89, 0.28), inset 0 1px 0 rgba(255,255,255,0.3);
+            transition: transform 0.2s var(--apple-spring), opacity 0.2s;
+        }
+        .btn-run:hover { opacity: 0.94; transform: translateY(-1px); }
+        .btn-run:active { transform: scale(0.95); }
+
+        .workspace {
+            max-width: 1460px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 18px 22px 50px 22px;
+            display: grid;
+            grid-template-columns: 480px 1fr;
+            gap: 18px;
+            flex: 1;
+        }
+        @media (max-width: 1100px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .panel-card {
+            background: var(--bg-surface);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-card), var(--specular);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Apple Segmented 言語＆難易度タブ */
+        .lang-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            padding: 8px 6px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.18s var(--apple-spring);
+        }
+        .lang-btn.active {
+            background: var(--bg-surface);
+            color: var(--accent);
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.08);
+        }
+
+        .level-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: 11px;
+            margin-bottom: 14px;
+        }
+        .lv-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            padding: 6px 4px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.18s var(--apple-spring);
+        }
+        .lv-btn.active {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 行番号付きIDEコードエディタ */
+        .code-editor-wrap {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            background: var(--bg-editor);
+            margin-bottom: 12px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        }
+        .editor-head {
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .ide-body {
+            display: flex;
+            height: 320px;
+            position: relative;
+        }
+        .line-numbers {
+            width: 44px;
+            background: var(--bg-gutter);
+            color: #64748b;
+            padding: 14px 8px;
+            text-align: right;
+            font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+            font-size: 13.5px;
+            line-height: 1.6;
+            user-select: none;
+            overflow: hidden;
+            border-right: 1px solid #334155;
+        }
+        .code-textarea {
+            flex: 1;
+            height: 100%;
+            background: var(--bg-editor);
+            color: var(--text-editor);
+            border: none;
+            padding: 14px 16px;
+            font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+            font-size: 13.5px;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            tab-size: 4;
+            overflow-y: auto;
+        }
+
+        .shakyo-box {
+            background: var(--bg-editor);
+            color: #f8fafc;
+            border: 2px solid var(--accent);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            min-height: 300px;
+            outline: none;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        }
+        .sh-done { color: #30D158; }
+        .sh-cur { background: #007AFF; color: #ffffff; border-radius: 2px; }
+        .sh-todo { color: #64748b; }
+
+        .io-example-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: "SF Mono", ui-monospace, monospace;
+            font-size: 12px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            box-shadow: var(--specular);
+        }
+
+        .test-result-card {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 6px;
+        }
+        .interview-box {
+            background: var(--violet-soft);
+            border: 1px solid var(--border-strong);
+            border-left: 4px solid var(--violet);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 12px;
+            font-size: 12.5px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .modal-wrap {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-wrap.open { display: flex; }
+        .modal-card {
+            background: var(--bg-surface);
+            backdrop-filter: saturate(180%) blur(28px);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: 22px;
+            max-width: 520px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 32px 64px rgba(0,0,0,0.32), var(--specular);
+            animation: appleModalPop 0.28s var(--apple-spring);
+        }
+        @keyframes appleModalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand-nav">
+        <div class="traffic-lights">
+            <a href="{% url 'dashboard' %}" class="tl-dot tl-close" title="ダッシュボードへ戻る"></a>
+            <span class="tl-dot tl-min" onclick="toggleTheme()" title="ダークモード切替"></span>
+            <span class="tl-dot tl-max" onclick="toggleFullscreenWindow()" title="フルスクリーン表示切替"></span>
+        </div>
+        <a href="{% url 'dashboard' %}" class="brand-logo">L</a>
+        <div>
+            <div style="font-size:15.5px; font-weight:800; letter-spacing:-0.3px;">マルチ言語コーディング ＆ 技術面接道場 Pro</div>
+            <div style="font-size:10.5px; color:var(--text-muted); font-weight:600;">macOS IDE Suite — Python / Java / SQL / JS（全32問・自動採点）</div>
+        </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:6px; background:var(--bg-subtle); padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800;">
+            <span>制覇率:</span>
+            <span id="solvedCountBadge" style="color:var(--emerald);">0 / 32 問</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:6px; background:var(--bg-subtle); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800;">
+            <span>試験タイマー:</span>
+            <span id="examTimerDisplay" style="color:var(--accent); font-family:ui-monospace,monospace; font-size:13.5px;">30:00</span>
+            <button type="button" class="btn-sub" style="padding:2px 8px; font-size:11px; border-radius:999px;" onclick="toggleExamTimer()" id="examTimerBtn">開始</button>
+            <button type="button" class="btn-sub" style="padding:2px 8px; font-size:11px; border-radius:999px;" onclick="resetExamTimer(30)">30分</button>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="btn-sub">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            ダッシュボード
+        </a>
+        <a href="{% url 'typing_practice' %}" class="btn-sub" style="border-color:var(--accent); color:var(--accent);">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+            タイピング道場へ
+        </a>
+        <button type="button" class="btn-sub" onclick="toggleTheme()" id="themeBtn">Dark</button>
+    </div>
+</header>
+
+<div class="workspace">
+
+    <!-- 左パネル：言語・難易度・問題選択 ＆ 問題仕様 -->
+    <div class="panel-card">
+        <div style="font-size:12px; font-weight:800; color:var(--text-sub); margin-bottom:6px;">① プログラミング言語を選択（各8問・計32問）：</div>
+        <div class="lang-tabs">
+            <button type="button" class="lang-btn active" id="langBtn_python" onclick="selectLanguage('python')">Python</button>
+            <button type="button" class="lang-btn" id="langBtn_java" onclick="selectLanguage('java')">Java</button>
+            <button type="button" class="lang-btn" id="langBtn_sql" onclick="selectLanguage('sql')">SQL</button>
+            <button type="button" class="lang-btn" id="langBtn_javascript" onclick="selectLanguage('javascript')">JavaScript</button>
+        </div>
+
+        <div style="font-size:12px; font-weight:800; color:var(--text-sub); margin-bottom:6px;">② 難易度レベルを選択（初級〜高級）：</div>
+        <div class="level-tabs">
+            <button type="button" class="lv-btn active" id="lvBtn_beginner" onclick="selectLevel('beginner')">初級 (2問)</button>
+            <button type="button" class="lv-btn" id="lvBtn_intermediate" onclick="selectLevel('intermediate')">中級 (2問)</button>
+            <button type="button" class="lv-btn" id="lvBtn_advanced" onclick="selectLevel('advanced')">上級 (2問)</button>
+            <button type="button" class="lv-btn" id="lvBtn_expert" onclick="selectLevel('expert')">高級 (2問)</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:800; color:var(--text-sub);">③ 問題を選択（✓はクリア済）：</span>
+            <button type="button" class="btn-sub" style="padding:4px 11px; font-size:11.5px; border-radius:999px; color:var(--violet); border-color:var(--violet); background:var(--violet-soft);" onclick="openAiGeneratorModal()">
+                ＋ AIで新問題を作成
+            </button>
+        </div>
+        <select id="problemSelect" onchange="loadSelectedProblem()" style="width:100%; height:40px; padding:0 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-body); color:var(--text-main); font-size:13.5px; font-weight:700; margin-bottom:14px;"></select>
+
+        <!-- 問題詳細カード -->
+        <div style="background:var(--bg-body); border:1px solid var(--border); border-radius:16px; padding:16px; flex:1; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span id="probBadge" style="background:var(--accent-soft); color:var(--accent); padding:3px 10px; border-radius:999px; font-size:11px; font-weight:800;">PYTHON ／ 初級</span>
+                <span id="probSolvedTag" style="font-size:11.5px; font-weight:800;"></span>
+            </div>
+            <h2 id="probTitle" style="margin:0 0 10px 0; font-size:16.5px; font-weight:800; letter-spacing:-0.2px;"></h2>
+            <div id="probDesc" style="font-size:13px; line-height:1.65; color:var(--text-main); white-space:pre-line; margin-bottom:12px;"></div>
+
+            <!-- 入出力サンプル表示 -->
+            <div class="io-example-box" id="probIoExample"></div>
+
+            <!-- 時間計算量（Big-O）チェッククイズ -->
+            <div style="background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:12px; padding:12px; margin-bottom:12px; box-shadow:var(--specular);">
+                <div style="font-size:12px; font-weight:800; margin-bottom:6px;">技術面接対策：この最適解の時間計算量（Big-O）は？</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <button type="button" class="btn-sub" style="padding:4px 9px; font-size:11.5px;" onclick="checkBigO('O(1)')">O(1)</button>
+                    <button type="button" class="btn-sub" style="padding:4px 9px; font-size:11.5px;" onclick="checkBigO('O(log N)')">O(log N)</button>
+                    <button type="button" class="btn-sub" style="padding:4px 9px; font-size:11.5px;" onclick="checkBigO('O(N)')">O(N)</button>
+                    <button type="button" class="btn-sub" style="padding:4px 9px; font-size:11.5px;" onclick="checkBigO('O(N log K)')">O(N log K)</button>
+                    <button type="button" class="btn-sub" style="padding:4px 9px; font-size:11.5px;" onclick="checkBigO('O(N log N)')">O(N log N)</button>
+                </div>
+                <div id="bigOResult" style="font-size:12px; font-weight:700; margin-top:6px;"></div>
+            </div>
+
+            <details style="margin-bottom:8px;">
+                <summary style="font-size:12.5px; font-weight:800; cursor:pointer; color:var(--accent);">アルゴリズムのヒントを見る</summary>
+                <div id="probHint" style="font-size:12.5px; color:var(--text-sub); margin-top:6px; padding:8px; background:var(--bg-surface); border-radius:10px;"></div>
+            </details>
+
+            <div class="interview-box">
+                <div style="font-weight:800; color:var(--violet); margin-bottom:4px;">就活・技術面接でのアピール解説（日英バイリンガル）</div>
+                <div id="probInterviewTip"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右パネル：行番号付きIDEエディタ / 写経タイピング / カスタム入力実行 ＆ 自動採点結果 -->
+    <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div style="display:inline-flex; background:var(--bg-subtle); padding:3px; border-radius:10px; gap:2px;">
+                <button type="button" class="btn-sub active" id="modeBtn_solve" style="border:none; box-shadow:none;" onclick="switchPracticeMode('solve')">
+                    自力コーディング＆自動採点
+                </button>
+                <button type="button" class="btn-sub" id="modeBtn_shakyo" style="border:none; box-shadow:none;" onclick="switchPracticeMode('shakyo')">
+                    模範コード写経タイピング
+                </button>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-sub" onclick="showSolutionInEditor()">模範解答をセット</button>
+                <button type="button" class="btn-sub" onclick="resetEditorCode()">初期コードに戻す</button>
+                <button type="button" class="btn-run" id="runJudgeBtn" onclick="runCodeJudge()">▶ テスト実行・自動採点 (⌘+Enter)</button>
+            </div>
+        </div>
+
+        <!-- モードA：行番号付きIDEコードエディタ -->
+        <div id="editorContainer">
+            <div class="code-editor-wrap">
+                <div class="editor-head">
+                    <span id="editorFileName">solution.py</span>
+                    <span>Tabキーで4スペース挿入 ｜ Command + Enter でテスト実行</span>
+                </div>
+                <div class="ide-body">
+                    <div class="line-numbers" id="lineNumbersGutter">1</div>
+                    <textarea class="code-textarea" id="codeEditor" spellcheck="false" oninput="updateLineNumbers()" onscroll="syncGutterScroll()"></textarea>
+                </div>
+            </div>
+
+            <!-- カスタム入力テスト実行バー -->
+            <details style="background:var(--bg-body); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:10px;">
+                <summary style="font-size:12px; font-weight:800; cursor:pointer; color:var(--text-sub);">カスタム引数でテスト実行する（任意のテストケース検証）</summary>
+                <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+                    <input type="text" id="customTestInput" placeholder="引数配列をJSON形式で入力（例: [[1, 2, 3], 5]）" style="flex:1; height:34px; padding:0 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-main); font-family:ui-monospace,monospace; font-size:12.5px;">
+                    <button type="button" class="btn-sub" onclick="runCustomInputTest()">▶ カスタム実行</button>
+                </div>
+            </details>
+        </div>
+
+        <!-- モードB：模範コード高速写経タイピング -->
+        <div id="shakyoContainer" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; font-weight:700;">
+                <span style="color:var(--accent);">下の枠をクリックして模範解答コードをそのままタイピングしてください（Enterで改行＆インデント自動スキップ）</span>
+                <span id="shakyoStats">速度: 0 CPM ｜ 進捗: 0%</span>
+            </div>
+            <div class="shakyo-box" id="shakyoScreen" tabindex="0"></div>
+        </div>
+
+        <!-- 自動採点結果＆解説エリア -->
+        <div class="test-result-card" id="judgeOutputBox">
+            <div style="font-size:13px; font-weight:800; color:var(--text-sub);">
+                テストケース自動採点コンソール（「▶ テスト実行・自動採点」を押すと結果が表示されます）
+            </div>
+        </div>
+
+        <!-- 直近の演習クリア履歴 -->
+        <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+            <div style="font-size:12.5px; font-weight:800; margin-bottom:8px; color:var(--text-sub);">直近のコーディング道場クリア履歴（草グラフ連動）</div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:8px;">
+                {% for log in coding_logs|slice:":6" %}
+                    <div style="background:var(--bg-body); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:11.5px;">
+                        <div style="font-weight:800; color:var(--text-main);">{{ log.user_command|cut:"[Practice:Coding] " }}</div>
+                        <div style="color:var(--text-sub); margin-top:2px;">{{ log.ai_action_summary }}</div>
+                    </div>
+                {% empty %}
+                    <div style="color:var(--text-muted); font-size:12px;">まだクリア履歴はありません。問題を解いて草グラフを染めましょう！</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- AI新問題作成モーダル -->
+<div class="modal-wrap" id="aiGenModal">
+    <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--border);">
+            <h3 style="margin:0; font-size:16.5px; font-weight:800;">AIでカスタムコーディング問題を作成</h3>
+            <button type="button" class="btn-sub" onclick="closeAiGeneratorModal()">✕ 閉じる</button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:6px;">出題テーマ・練習したいアルゴリズム：</label>
+            <input type="text" id="aiTopicInput" value="就活コーディング試験頻出アルゴリズム" placeholder="例：二分探索、文字列解析、JOIN集計、動的計画法" style="width:100%; height:40px; padding:0 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-body); color:var(--text-main); font-size:13.5px; font-weight:600;">
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+            <button type="button" class="btn-sub" style="font-size:11px; padding:4px 8px;" onclick="document.getElementById('aiTopicInput').value='ハッシュマップと配列集計'">ハッシュマップ集計</button>
+            <button type="button" class="btn-sub" style="font-size:11px; padding:4px 8px;" onclick="document.getElementById('aiTopicInput').value='文字列フィルタと回文・アナグラム'">文字列・アナグラム</button>
+            <button type="button" class="btn-sub" style="font-size:11px; padding:4px 8px;" onclick="document.getElementById('aiTopicInput').value='二分探索と境界値探索'">二分探索</button>
+            <button type="button" class="btn-sub" style="font-size:11px; padding:4px 8px;" onclick="document.getElementById('aiTopicInput').value='動的計画法（DP）と最適化'">動的計画法 (DP)</button>
+        </div>
+
+        <div style="margin-bottom:16px; background:var(--bg-body); padding:10px 12px; border-radius:10px; border:1px solid var(--border);">
+            <label style="display:block; font-size:11.5px; font-weight:700; color:var(--text-sub); margin-bottom:4px;">Gemini APIキー（任意・空欄でも内蔵エンジンで自動作成されます）：</label>
+            <input type="password" id="aiKeyInput" value="{{ current_api_key }}" placeholder="AQ.Ab8... または AIza..." style="width:100%; height:34px; padding:0 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-main); font-size:12px;">
+        </div>
+
+        <div style="text-align:right; display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn-sub" onclick="closeAiGeneratorModal()">キャンセル</button>
+            <button type="button" class="btn-run" id="aiGenSubmitBtn" onclick="submitAiProblemGeneration()">この条件で問題を生成する</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const csrfToken = "{{ csrf_token }}";
+
+    function toggleFullscreenWindow() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+            document.exitFullscreen().catch(() => {});
+        }
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('themeBtn').textContent = (theme === 'dark') ? 'Light' : 'Dark';
+        localStorage.setItem('lifenote_theme', theme);
+    }
+    function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    (function initAppearance() {
+        applyTheme(localStorage.getItem('lifenote_theme') || 'light');
+        document.documentElement.setAttribute('data-accent', localStorage.getItem('lifenote_accent') || 'blue');
+    })();
+
+    function updateLineNumbers() {
+        const ta = document.getElementById('codeEditor');
+        const gutter = document.getElementById('lineNumbersGutter');
+        if (!ta || !gutter) return;
+        const lineCount = Math.max(1, (ta.value || '').split('\n').length);
+        const nums = [];
+        for (let i = 1; i <= lineCount; i++) nums.push(i);
+        gutter.innerHTML = nums.join('<br>');
+    }
+    function syncGutterScroll() {
+        const ta = document.getElementById('codeEditor');
+        const gutter = document.getElementById('lineNumbersGutter');
+        if (ta && gutter) gutter.scrollTop = ta.scrollTop;
+    }
+
+    // =========================================================
+    // 4言語 × 4レベル ＝ 全32問 厳選データベース
+    // =========================================================
+    const PROBLEMS_DB = {
+        python: {
+            beginner: [
+                {
+                    id: "py_b1",
+                    title: "1. 重複除外と昇順ソート（リスト・セット操作）",
+                    func_name: "solve",
+                    big_o: "O(N log N)",
+                    description: "整数リスト nums と閾値 k が与えられます。k 以上の数値のみを抽出し、重複を取り除いた上で昇順に並べたリストを返す関数 solve(nums, k) を実装してください。",
+                    io_example: "入力: nums = [5, 2, 8, 5, 1, 9, 8], k = 5\n出力: [5, 8, 9]",
+                    hint: "セット内包表記 {x for x in nums if x >= k} を使うと O(N) で重複除去でき、sorted() で昇順リストになります。",
+                    interview_tip: "🇯🇵 面接ポイント：「リストのまま in 演算子で重複チェックすると O(N²) になりますが、Hash Set を使うことで重複除去を O(N)、ソート込みで O(N log N) に最適化しました」と説明すると高評価です。\n🇬🇧 English: Using a set comprehension reduces deduplication to O(N) time, making the overall complexity O(N log N) due to sorting.",
+                    starter_code: ["def solve(nums, k):", "    # ここにPythonコードを実装してください", "    pass"].join("\n"),
+                    solution_code: ["def solve(nums, k):", "    return sorted({x for x in nums if x >= k})"].join("\n"),
+                    test_cases: [
+                        { desc: "基本ケース", input: [[5, 2, 8, 5, 1, 9, 8], 5], expected: [5, 8, 9] },
+                        { desc: "該当なし", input: [[1, 2, 3], 10], expected: [] },
+                        { desc: "負の数を含む", input: [[-5, 0, -2, 3, 0], 0], expected: [0, 3] }
+                    ]
+                },
+                {
+                    id: "py_b2",
+                    title: "2. 最頻出単語の抽出（ハッシュマップ集計）",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "スペース区切りの英単語文字列 text が与えられます。最も出現回数が多い単語を返してください（同数の場合は辞書順で小さい方）。",
+                    io_example: "入力: text = 'apple banana apple orange banana apple'\n出力: 'apple'",
+                    hint: "collections.Counter で集計し、min(counts.keys(), key=lambda w: (-counts[w], w)) で取得できます。",
+                    interview_tip: "🇯🇵 面接ポイント：集計処理での Counter の活用と、タプル (-出現数, 単語) による複合キー比較はPythonコーディング試験で頻出です。\n🇬🇧 English: I used Counter to count frequencies in O(N) time and resolved ties lexicographically.",
+                    starter_code: ["from collections import Counter", "", "def solve(text):", "    # ここにコードを実装してください", "    pass"].join("\n"),
+                    solution_code: ["from collections import Counter", "", "def solve(text):", "    words = text.split()", "    counts = Counter(words)", "    return min(counts.keys(), key=lambda w: (-counts[w], w))"].join("\n"),
+                    test_cases: [
+                        { desc: "基本ケース", input: ["apple banana apple orange banana apple"], expected: "apple" },
+                        { desc: "同数タイブレーク（辞書順）", input: ["dog cat dog cat"], expected: "cat" }
+                    ]
+                }
+            ],
+            intermediate: [
+                {
+                    id: "py_i1",
+                    title: "1. Two Sum — 合計がターゲットになる2数のインデックス",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "整数リスト nums と整数 target が与えられます。足して target になる2つの要素のインデックス [i, j]（i < j）を返してください。計算量 O(N) で実装してください。",
+                    io_example: "入力: nums = [2, 7, 11, 15], target = 9\n出力: [0, 1]",
+                    hint: "二重ループ O(N²) ではなく、これまでに見た数値とそのインデックスを辞書 seen = {} に記録しながら1回ループします。",
+                    interview_tip: "🇯🇵 面接ポイント：外資・日系IT問わず最頻出問題です。「二重ループの O(N²) から、空間計算量 O(N) のハッシュマップを使って時間計算量を O(N) に改善しました」と答えましょう。\n🇬🇧 English: By trading O(N) space for a hash map, we look up the complement in O(1) time and achieve O(N) time complexity.",
+                    starter_code: ["def solve(nums, target):", "    # ここに O(N) で実装してください", "    pass"].join("\n"),
+                    solution_code: ["def solve(nums, target):", "    seen = {}", "    for i, num in enumerate(nums):", "        comp = target - num", "        if comp in seen:", "            return [seen[comp], i]", "        seen[num] = i", "    return []"].join("\n"),
+                    test_cases: [
+                        { desc: "基本ケース", input: [[2, 7, 11, 15], 9], expected: [0, 1] },
+                        { desc: "中盤の要素", input: [[3, 2, 4], 6], expected: [1, 2] },
+                        { desc: "同一値のペア", input: [[3, 3], 6], expected: [0, 1] }
+                    ]
+                },
+                {
+                    id: "py_i2",
+                    title: "2. 括弧の整合性チェック（スタックアルゴリズム）",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "(), {}, [] のみで構成された文字列 s が与えられます。すべての括弧が正しい順序・対応で閉じられている場合は True、そうでない場合は False を返してください。",
+                    io_example: "入力: s = '({[]})' -> True / s = '([)]' -> False",
+                    hint: "開き括弧が来たらスタック（リスト）に append し、閉じ括弧が来たらスタックの末尾とペアが一致するか確認します。",
+                    interview_tip: "🇯🇵 面接ポイント：構文解析の基礎となるスタック（LIFO）の代表例です。閉じ括弧が先に来たときの空スタック判定を忘れないことが高評価に繋がります。\n🇬🇧 English: A LIFO stack naturally models nested structures in O(N) time.",
+                    starter_code: ["def solve(s):", "    # スタックを使って実装してください", "    pass"].join("\n"),
+                    solution_code: ["def solve(s):", "    stack = []", "    pairs = {')': '(', '}': '{', ']': '['}", "    for ch in s:", "        if ch in pairs:", "            if not stack or stack.pop() != pairs[ch]:", "                return False", "        else:", "            stack.append(ch)", "    return len(stack) == 0"].join("\n"),
+                    test_cases: [
+                        { desc: "正常なネスト", input: ["({[]})"], expected: true },
+                        { desc: "順序不正", input: ["([)]"], expected: false },
+                        { desc: "閉じ括弧のみ", input: ["]"], expected: false }
+                    ]
+                }
+            ],
+            advanced: [
+                {
+                    id: "py_a1",
+                    title: "1. 最大部分配列和（Kadaneのアルゴリズム / 動的計画法）",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "整数リスト nums（負の数を含む）が与えられます。連続する部分配列の合計値の最大値を求める関数 solve(nums) を O(N) で実装してください。",
+                    io_example: "入力: nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]\n出力: 6 （部分配列 [4, -1, 2, 1] の合計）",
+                    hint: "各要素について「前の部分配列に繋げるか、ここから新しく始めるか」を cur_sum = max(x, cur_sum + x) で更新します。",
+                    interview_tip: "🇯🇵 面接ポイント：動的計画法（DP）の空間計算量を O(N) から O(1) に最適化した Kadane's Algorithm として説明できると強い印象を残せます。\n🇬🇧 English: Kadane's algorithm optimizes the DP state to O(1) space by maintaining only the current running maximum and global maximum.",
+                    starter_code: ["def solve(nums):", "    # Kadaneのアルゴリズムで O(N) 実装してください", "    pass"].join("\n"),
+                    solution_code: ["def solve(nums):", "    cur_sum = max_sum = nums[0]", "    for x in nums[1:]:", "        cur_sum = max(x, cur_sum + x)", "        max_sum = max(max_sum, cur_sum)", "    return max_sum"].join("\n"),
+                    test_cases: [
+                        { desc: "標準ケース", input: [[-2, 1, -3, 4, -1, 2, 1, -5, 4]], expected: 6 },
+                        { desc: "すべて負の数", input: [[-5, -2, -9]], expected: -2 },
+                        { desc: "単一要素", input: [[7]], expected: 7 }
+                    ]
+                },
+                {
+                    id: "py_a2",
+                    title: "2. 重複する区間（インターバル）のマージ",
+                    func_name: "solve",
+                    big_o: "O(N log N)",
+                    description: "[[start, end], ...] の形式で与えられる複数の区間リスト intervals について、重なっている区間をすべて統合したリストを返してください。",
+                    io_example: "入力: [[1, 3], [2, 6], [8, 10]]\n出力: [[1, 6], [8, 10]]",
+                    hint: "まず開始時刻 x[0] でソートし、直前の区間の終了時刻 merged[-1][1] と次の開始時刻を比較します。",
+                    interview_tip: "🇯🇵 面接ポイント：「シフト管理やカレンダー予約の衝突判定でも使われる実務アルゴリズムです。開始時刻でソートすることで O(N log N) で線形マージできます」と自分の開発経験に絡めて話せます！\n🇬🇧 English: Sorting by start time in O(N log N) allows us to merge overlapping intervals in a single linear pass.",
+                    starter_code: ["def solve(intervals):", "    # 区間マージを実装してください", "    pass"].join("\n"),
+                    solution_code: ["def solve(intervals):", "    if not intervals:", "        return []", "    intervals.sort(key=lambda x: x[0])", "    merged = [intervals[0][:]]", "    for start, end in intervals[1:]:", "        if start <= merged[-1][1]:", "            merged[-1][1] = max(merged[-1][1], end)", "        else:", "            merged.append([start, end])", "    return merged"].join("\n"),
+                    test_cases: [
+                        { desc: "重複マージ", input: [[[1, 3], [2, 6], [8, 10], [15, 18]]], expected: [[1, 6], [8, 10], [15, 18]] },
+                        { desc: "端点が接するケース", input: [[[1, 4], [4, 5]]], expected: [[1, 5]] }
+                    ]
+                }
+            ],
+            expert: [
+                {
+                    id: "py_e1",
+                    title: "1. Bi-gram トークナイザ ＆ 転置インデックス検索エンジン",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "複数のドキュメント文字列リスト docs と検索クエリ query（2文字以上）が与えられます。各ドキュメントを2文字ずつの Bi-gram に分割し、query のすべての Bi-gram を含むドキュメントのインデックス番号リスト（昇順）を返してください。",
+                    io_example: "入力: docs = ['情報システム専攻', 'システム開発', '経営戦略'], query = 'システム'\n出力: [0, 1]",
+                    hint: "文字列 s の Bi-gram 集合は {s[i:i+2] for i in range(len(s)-1)} で作れます。クエリの全 Bi-gram が部分集合（issubset）か判定します。",
+                    interview_tip: "🇯🇵 面接ポイント：Web検索エンジン（Bi-gram・転置インデックス・TF-IDF）のアーキテクチャを面接官に実演・解説するのに最強の1問です！\n🇬🇧 English: I implemented a Bi-gram inverted index from scratch to support fast substring retrieval across Japanese and English documents.",
+                    starter_code: ["def solve(docs, query):", "    # Bi-gram転置インデックス検索を実装してください", "    pass"].join("\n"),
+                    solution_code: ["def solve(docs, query):", "    q_grams = {query[i:i+2] for i in range(len(query) - 1)}", "    matched = []", "    for idx, doc in enumerate(docs):", "        d_grams = {doc[i:i+2] for i in range(len(doc) - 1)}", "        if q_grams.issubset(d_grams):", "            matched.append(idx)", "    return matched"].join("\n"),
+                    test_cases: [
+                        { desc: "日本語Bi-gram検索", input: [["東京経営大学で情報システムを学ぶ", "システム開発とアルゴリズム", "東京のIT企業インターン"], "システム"], expected: [0, 1] },
+                        { desc: "英語Bi-gram検索", input: [["inverted index search", "database index", "search engine"], "search"], expected: [0, 2] }
+                    ]
+                },
+                {
+                    id: "py_e2",
+                    title: "2. LRU Cache（Least Recently Used キャッシュ）の設計",
+                    func_name: "LRUCache",
+                    big_o: "O(1)",
+                    description: "容量 capacity を持つ LRUCache クラスを実装してください。get(key) は存在すれば値を返し（なければ -1）、put(key, value) は要素を挿入・更新します。容量を超えた場合は「最も長く使われていない要素」を O(1) で削除してください。",
+                    io_example: "入力: capacity = 2, put(1,10), put(2,20), get(1)->10, put(3,30), get(2)->-1",
+                    hint: "collections.OrderedDict の move_to_end(key) と popitem(last=False) を使うと全操作 O(1) で実装できます。",
+                    interview_tip: "🇯🇵 面接ポイント：グローバルIT企業のシステム設計面接で最頻出の問題です。「ハッシュマップと双方向連結リスト（OrderedDict）を組み合わせることで get/put ともに O(1) を実現しています」と説明しましょう。\n🇬🇧 English: Combining a hash map with a doubly linked list guarantees O(1) time complexity for both get and put.",
+                    starter_code: ["from collections import OrderedDict", "", "class LRUCache:", "    def __init__(self, capacity: int):", "        self.cap = capacity", "        self.cache = OrderedDict()", "", "    def get(self, key: int) -> int:", "        # O(1) で実装してください", "        pass", "", "    def put(self, key: int, value: int) -> None:", "        # O(1) で実装してください", "        pass"].join("\n"),
+                    solution_code: ["from collections import OrderedDict", "", "class LRUCache:", "    def __init__(self, capacity: int):", "        self.cap = capacity", "        self.cache = OrderedDict()", "", "    def get(self, key: int) -> int:", "        if key not in self.cache:", "            return -1", "        self.cache.move_to_end(key)", "        return self.cache[key]", "", "    def put(self, key: int, value: int) -> None:", "        if key in self.cache:", "            self.cache.move_to_end(key)", "        self.cache[key] = value", "        if len(self.cache) > self.cap:", "            self.cache.popitem(last=False)"].join("\n"),
+                    test_cases: [
+                        {
+                            desc: "LRU追い出し動作の検証",
+                            input: {
+                                "_type": "class_ops",
+                                "init": [2],
+                                "ops": [["put", [1, 10]], ["put", [2, 20]], ["get", [1]], ["put", [3, 30]], ["get", [2]], ["get", [3]]]
+                            },
+                            expected: [null, null, 10, null, -1, 30]
+                        }
+                    ]
+                }
+            ]
+        },
+
+        java: {
+            beginner: [
+                {
+                    id: "java_b1",
+                    title: "1. Stream API による偶数フィルタリングと2倍合計",
+                    big_o: "O(N)",
+                    description: "整数リスト nums から偶数のみを抽出し、それぞれを2倍にした値の合計を返すメソッド solve(List<Integer> nums) を Java Stream API を使って実装してください。",
+                    io_example: "入力: nums = [1, 2, 3, 4]\n出力: 12  ((2*2) + (4*2))",
+                    hint: "nums.stream().filter(n -> n % 2 == 0).mapToInt(n -> n * 2).sum() を活用します。",
+                    interview_tip: "🇯🇵 面接ポイント：Java 8以降の Stream API とラムダ式を簡潔に書けることは、業務システム開発のコーディング試験で高く評価されます。\n🇬🇧 English: Using Java Streams provides a declarative and readable pipeline with O(N) time complexity.",
+                    starter_code: ["import java.util.*;", "", "public class Solution {", "    public static int solve(List<Integer> nums) {", "        // Stream API (stream, filter, sum) を使って実装してください", "        return 0;", "    }", "}"].join("\n"),
+                    solution_code: ["import java.util.*;", "", "public class Solution {", "    public static int solve(List<Integer> nums) {", "        return nums.stream()", "                   .filter(n -> n % 2 == 0)", "                   .mapToInt(n -> n * 2)", "                   .sum();", "    }", "}"].join("\n"),
+                    required_tokens: ["stream", "filter", "sum"]
+                },
+                {
+                    id: "java_b2",
+                    title: "2. StringBuilder による高速な回文（Palindrome）判定",
+                    big_o: "O(N)",
+                    description: "文字列 s が回文（前から読んでも後ろから読んでも同じ）であるかを判定するメソッド isPalindrome(String s) を StringBuilder を使って実装してください。",
+                    io_example: "入力: 'level' -> true / 'java' -> false",
+                    hint: "new StringBuilder(s).reverse().toString().equals(s) を使うと O(N) で判定できます。",
+                    interview_tip: "🇯🇵 面接ポイント：Javaで文字列連結を + でループすると毎回新しい String インスタンスが生成されて O(N²) になるため、可変バッファである StringBuilder を使うべきという知識は面接で必ず問われます。",
+                    starter_code: ["public class Solution {", "    public static boolean isPalindrome(String s) {", "        // StringBuilder と reverse() を使って実装してください", "        return false;", "    }", "}"].join("\n"),
+                    solution_code: ["public class Solution {", "    public static boolean isPalindrome(String s) {", "        String rev = new StringBuilder(s).reverse().toString();", "        return s.equals(rev);", "    }", "}"].join("\n"),
+                    required_tokens: ["StringBuilder", "reverse", "equals"]
+                }
+            ],
+            intermediate: [
+                {
+                    id: "java_i1",
+                    title: "1. HashMap を用いた Two Sum 実装（Java高速探索）",
+                    big_o: "O(N)",
+                    description: "整数配列 nums と target が与えられます。合計が target になる2要素のインデックスを int[] で返すメソッド twoSum を HashMap<Integer, Integer> を用いて O(N) で実装してください。",
+                    io_example: "入力: nums = [2, 7, 11, 15], target = 9 -> 出力: [0, 1]",
+                    hint: "Map<Integer, Integer> map = new HashMap<>(); に値とインデックスを保存しながら containsKey(target - nums[i]) で検索します。",
+                    interview_tip: "🇯🇵 面接ポイント：Javaのコレクションフレームワーク（HashMap, ArrayList, HashSet）の計算量特性を説明できるようにしておきましょう。",
+                    starter_code: ["import java.util.*;", "", "public class Solution {", "    public int[] twoSum(int[] nums, int target) {", "        Map<Integer, Integer> map = new HashMap<>();", "        // ここに O(N) ロジックを実装してください", "        return new int[]{};", "    }", "}"].join("\n"),
+                    solution_code: ["import java.util.*;", "", "public class Solution {", "    public int[] twoSum(int[] nums, int target) {", "        Map<Integer, Integer> map = new HashMap<>();", "        for (int i = 0; i < nums.length; i++) {", "            int comp = target - nums[i];", "            if (map.containsKey(comp)) {", "                return new int[]{map.get(comp), i};", "            }", "            map.put(nums[i], i);", "        }", "        return new int[]{};", "    }", "}"].join("\n"),
+                    required_tokens: ["HashMap", "containsKey", "put", "for"]
+                },
+                {
+                    id: "java_i2",
+                    title: "2. ArrayDeque スタックによる括弧バランス判定",
+                    big_o: "O(N)",
+                    description: "Javaの Deque<Character>（ArrayDeque）をスタックとして使用し、括弧文字列 s が正しく閉じられているか判定する isValid メソッドを実装してください。",
+                    io_example: "入力: '({[]})' -> true",
+                    hint: "Javaでは古い Stack クラスよりも ArrayDeque の push() / pop() / isEmpty() を使うのが推奨されます。",
+                    interview_tip: "🇯🇵 面接ポイント：「Java標準の Stack クラスは Vector 継承で不要な同期化オーバーヘッドがあるため、シングルスレッドでは ArrayDeque を使うのがベストプラクティスです」と答えると面接官が唸ります！",
+                    starter_code: ["import java.util.*;", "", "public class Solution {", "    public boolean isValid(String s) {", "        Deque<Character> stack = new ArrayDeque<>();", "        // push, pop, isEmpty を使って実装してください", "        return stack.isEmpty();", "    }", "}"].join("\n"),
+                    solution_code: ["import java.util.*;", "", "public class Solution {", "    public boolean isValid(String s) {", "        Deque<Character> stack = new ArrayDeque<>();", "        for (char c : s.toCharArray()) {", "            if (c == '(') stack.push(')');", "            else if (c == '{') stack.push('}');", "            else if (c == '[') stack.push(']');", "            else if (stack.isEmpty() || stack.pop() != c) return false;", "        }", "        return stack.isEmpty();", "    }", "}"].join("\n"),
+                    required_tokens: ["ArrayDeque", "push", "pop", "isEmpty"]
+                }
+            ],
+            advanced: [
+                {
+                    id: "java_a1",
+                    title: "1. PriorityQueue（最小ヒープ）による上位K件抽出",
+                    big_o: "O(N log K)",
+                    description: "整数配列 nums から最も大きい上位 k 個の要素を抽出する処理を、Javaの PriorityQueue<Integer> を使って計算量 O(N log K) で実装してください。",
+                    io_example: "入力: nums = [3, 2, 1, 5, 6, 4], k = 2 -> 出力: [5, 6]",
+                    hint: "ヒープのサイズが k を超えたら pq.poll() で最小値を捨てることで、常に上位 k 個だけをヒープ内に残せます。",
+                    interview_tip: "🇯🇵 面接ポイント：配列全体をソートすると O(N log N) かかりますが、サイズKの最小ヒープを使うと O(N log K) に抑えられる点は上位企業の面接で高く評価されます。",
+                    starter_code: ["import java.util.*;", "", "public class Solution {", "    public List<Integer> topK(int[] nums, int k) {", "        PriorityQueue<Integer> pq = new PriorityQueue<>();", "        // offer と poll を使って上位K件を残してください", "        return new ArrayList<>(pq);", "    }", "}"].join("\n"),
+                    solution_code: ["import java.util.*;", "", "public class Solution {", "    public List<Integer> topK(int[] nums, int k) {", "        PriorityQueue<Integer> pq = new PriorityQueue<>();", "        for (int n : nums) {", "            pq.offer(n);", "            if (pq.size() > k) {", "                pq.poll();", "            }", "        }", "        return new ArrayList<>(pq);", "    }", "}"].join("\n"),
+                    required_tokens: ["PriorityQueue", "offer", "poll"]
+                },
+                {
+                    id: "java_a2",
+                    title: "2. 二分探索（Binary Search）の境界値安全な実装",
+                    big_o: "O(log N)",
+                    description: "昇順ソートされた配列 nums から target のインデックスを O(log N) で探す binarySearch メソッドを実装してください（オーバーフローを防ぐ mid 計算式を使うこと）。",
+                    io_example: "入力: nums = [-1, 0, 3, 5, 9, 12], target = 9 -> 出力: 4",
+                    hint: "int mid = left + (right - left) / 2; を使うことで (left + right) の整数オーバーフローを防げます。",
+                    interview_tip: "🇯🇵 面接ポイント：「(left + right) / 2 ではなく left + (right - left) / 2 と書くことで Integer.MAX_VALUE 付近での算術オーバーフローを防いでいます」と説明しましょう。",
+                    starter_code: ["public class Solution {", "    public int binarySearch(int[] nums, int target) {", "        int left = 0, right = nums.length - 1;", "        // while ループで二分探索を実装してください", "        return -1;", "    }", "}"].join("\n"),
+                    solution_code: ["public class Solution {", "    public int binarySearch(int[] nums, int target) {", "        int left = 0, right = nums.length - 1;", "        while (left <= right) {", "            int mid = left + (right - left) / 2;", "            if (nums[mid] == target) return mid;", "            if (nums[mid] < target) left = mid + 1;", "            else right = mid - 1;", "        }", "        return -1;", "    }", "}"].join("\n"),
+                    required_tokens: ["while", "left", "right", "mid"]
+                }
+            ],
+            expert: [
+                {
+                    id: "java_e1",
+                    title: "1. 転置インデックス（Inverted Index）構築エンジンの実装",
+                    big_o: "O(N)",
+                    description: "ドキュメントIDとテキストのマップから、Bi-gram トークンをキー、出現ドキュメントID集合（Set<Integer>）を値とする転置インデックス Map<String, Set<Integer>> を構築するJavaメソッドを実装してください。",
+                    io_example: "入力: {1: '東京大学', 2: '京都大学'} -> '大学': [1, 2]",
+                    hint: "index.computeIfAbsent(bigram, k -> new HashSet<>()).add(docId); を使うと1行で美しく書けます。",
+                    interview_tip: "🇯🇵 面接ポイント：Java検索エンジンのコアロジックです。computeIfAbsent を使ったモダンなJava記述力をアピールできます。",
+                    starter_code: ["import java.util.*;", "", "public class SearchEngine {", "    public Map<String, Set<Integer>> buildIndex(Map<Integer, String> docs) {", "        Map<String, Set<Integer>> index = new HashMap<>();", "        // substring と computeIfAbsent でBi-gram転置インデックスを構築してください", "        return index;", "    }", "}"].join("\n"),
+                    solution_code: ["import java.util.*;", "", "public class SearchEngine {", "    public Map<String, Set<Integer>> buildIndex(Map<Integer, String> docs) {", "        Map<String, Set<Integer>> index = new HashMap<>();", "        for (Map.Entry<Integer, String> entry : docs.entrySet()) {", "            int docId = entry.getKey();", "            String text = entry.getValue();", "            for (int i = 0; i < text.length() - 1; i++) {", "                String bg = text.substring(i, i + 2);", "                index.computeIfAbsent(bg, k -> new HashSet<>()).add(docId);", "            }", "        }", "        return index;", "    }", "}"].join("\n"),
+                    required_tokens: ["Map", "Set", "substring", "computeIfAbsent"]
+                },
+                {
+                    id: "java_e2",
+                    title: "2. LinkedHashMap を継承した O(1) LRUキャッシュ実装",
+                    big_o: "O(1)",
+                    description: "Javaの LinkedHashMap（accessOrder = true）と removeEldestEntry メソッドのオーバーライドを用いて、スレッドローカルな高速 LRU キャッシュクラスを実装してください。",
+                    io_example: "size() > capacity 時に最古のエントリを自動削除",
+                    hint: "super(capacity, 0.75f, true); でアクセス順モードを有効にし、removeEldestEntry で size() > capacity を返します。",
+                    interview_tip: "🇯🇵 面接ポイント：Java標準ライブラリの内部設計（LinkedHashMapのフックメソッド removeEldestEntry）を熟知している証拠になり、シニアエンジニア面接でも絶賛される解法です。",
+                    starter_code: ["import java.util.*;", "", "public class LRUCache<K, V> extends LinkedHashMap<K, V> {", "    private final int capacity;", "    public LRUCache(int capacity) {", "        super(capacity, 0.75f, true);", "        this.capacity = capacity;", "    }", "    // removeEldestEntry をオーバーライドしてください", "}"].join("\n"),
+                    solution_code: ["import java.util.*;", "", "public class LRUCache<K, V> extends LinkedHashMap<K, V> {", "    private final int capacity;", "    public LRUCache(int capacity) {", "        super(capacity, 0.75f, true);", "        this.capacity = capacity;", "    }", "    @Override", "    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {", "        return size() > capacity;", "    }", "}"].join("\n"),
+                    required_tokens: ["LinkedHashMap", "removeEldestEntry", "size()", "capacity"]
+                }
+            ]
+        },
+
+        sql: {
+            beginner: [
+                {
+                    id: "sql_b1",
+                    title: "1. 部門別の平均給与集計と HAVING フィルタ",
+                    big_o: "O(N)",
+                    description: "社員テーブル employees(id, name, department_id, salary) から、department_id ごとの平均給与 avg_salary を計算し、平均給与が 300000 以上の部門のみを avg_salary の降順で取得するSQLを書いてください。",
+                    io_example: "期待される結果列: department_id | avg_salary\n10 | 375000.0\n30 | 310000.0",
+                    hint: "GROUP BY department_id の集計結果に対する条件指定には WHERE ではなく HAVING を使います。",
+                    interview_tip: "🇯🇵 面接ポイント：「WHERE句はグループ化前の行に対するフィルタ、HAVING句はGROUP BYで集計した後のグループに対するフィルタです」と即答できるようにしましょう。",
+                    starter_code: ["SELECT department_id, AVG(salary) AS avg_salary", "FROM employees", "-- ここに GROUP BY / HAVING / ORDER BY を記述してください", ";"].join("\n"),
+                    solution_code: ["SELECT department_id, AVG(salary) AS avg_salary", "FROM employees", "GROUP BY department_id", "HAVING AVG(salary) >= 300000", "ORDER BY avg_salary DESC;"].join("\n"),
+                    sql_schema: "CREATE TABLE employees (id INT, name TEXT, department_id INT, salary INT); INSERT INTO employees VALUES (1,'A',10,400000),(2,'B',10,350000),(3,'C',20,250000),(4,'D',30,320000),(5,'E',30,300000);",
+                    expected_rows: [[10, 375000.0], [30, 310000.0]],
+                    required_tokens: ["SELECT", "FROM", "GROUP BY", "HAVING", "AVG", "ORDER BY"]
+                },
+                {
+                    id: "sql_b2",
+                    title: "2. CASE式を用いた売上ランク区分と集計",
+                    big_o: "O(N)",
+                    description: "顧客売上テーブル sales(id, customer_name, amount) から、amount が 10000 以上なら 'VIP'、それ未満なら 'REGULAR' という tier 列を CASE WHEN で作成し、id 昇順で customer_name と tier を取得してください。",
+                    io_example: "期待される結果列: customer_name | tier\nAlice | VIP\nBob | REGULAR",
+                    hint: "CASE WHEN amount >= 10000 THEN 'VIP' ELSE 'REGULAR' END AS tier を使用します。",
+                    interview_tip: "🇯🇵 面接ポイント：SQLの CASE 式はレポート作成や特徴量エンジニアリングで頻出です。",
+                    starter_code: ["SELECT", "    customer_name,", "    -- ここに CASE WHEN ... END AS tier を記述してください", "FROM sales", "ORDER BY id ASC;"].join("\n"),
+                    solution_code: ["SELECT", "    customer_name,", "    CASE WHEN amount >= 10000 THEN 'VIP' ELSE 'REGULAR' END AS tier", "FROM sales", "ORDER BY id ASC;"].join("\n"),
+                    sql_schema: "CREATE TABLE sales (id INT, customer_name TEXT, amount INT); INSERT INTO sales VALUES (1,'Alice',15000),(2,'Bob',4000),(3,'Charlie',10000);",
+                    expected_rows: [["Alice", "VIP"], ["Bob", "REGULAR"], ["Charlie", "VIP"]],
+                    required_tokens: ["CASE", "WHEN", "THEN", "ELSE", "END"]
+                }
+            ],
+            intermediate: [
+                {
+                    id: "sql_i1",
+                    title: "1. LEFT JOIN による「注文履歴がない顧客」の抽出",
+                    big_o: "O(N)",
+                    description: "顧客テーブル customers(id, name) と注文テーブル orders(id, customer_id, amount) があります。一度も注文したことがない顧客の id と name を id 昇順で取得するSQLを書いてください。",
+                    io_example: "期待される結果列: id | name\n2 | Bob\n3 | Charlie",
+                    hint: "LEFT JOIN orders o ON c.id = o.customer_id を行い、WHERE o.id IS NULL で結合相手が存在しない行を抽出します。",
+                    interview_tip: "🇯🇵 面接ポイント：実務のデータベース試験で最頻出のパターンです。INNER JOIN と LEFT JOIN の違いを明確に説明できます。",
+                    starter_code: ["SELECT c.id, c.name", "FROM customers c", "-- LEFT JOIN を使って未注文顧客を抽出してください", ";"].join("\n"),
+                    solution_code: ["SELECT c.id, c.name", "FROM customers c", "LEFT JOIN orders o ON c.id = o.customer_id", "WHERE o.id IS NULL", "ORDER BY c.id ASC;"].join("\n"),
+                    sql_schema: "CREATE TABLE customers (id INT, name TEXT); CREATE TABLE orders (id INT, customer_id INT, amount INT); INSERT INTO customers VALUES (1,'Alice'),(2,'Bob'),(3,'Charlie'); INSERT INTO orders VALUES (101,1,5000);",
+                    expected_rows: [[2, "Bob"], [3, "Charlie"]],
+                    required_tokens: ["SELECT", "LEFT JOIN", "ON", "WHERE", "IS NULL"]
+                },
+                {
+                    id: "sql_i2",
+                    title: "2. 自己結合（Self Join）による「上司より給与が高い社員」の抽出",
+                    big_o: "O(N)",
+                    description: "社員テーブル employees(id, name, salary, manager_id) において、直属の上司（manager_id が指す id の社員）よりも salary が高い社員の name を取得するSQLを書いてください。",
+                    io_example: "期待される結果列: name\nBob",
+                    hint: "FROM employees e JOIN employees m ON e.manager_id = m.id WHERE e.salary > m.salary と自己結合します。",
+                    interview_tip: "🇯🇵 面接ポイント：LeetCode SQL でも有名な定番問題です。同じテーブルに別名（エイリアス e と m）をつけて結合する自己結合を理解しているかが見られます。",
+                    starter_code: ["SELECT e.name", "FROM employees e", "-- 自己結合 (JOIN employees m) で上司と比較してください", ";"].join("\n"),
+                    solution_code: ["SELECT e.name", "FROM employees e", "JOIN employees m ON e.manager_id = m.id", "WHERE e.salary > m.salary;"].join("\n"),
+                    sql_schema: "CREATE TABLE employees (id INT, name TEXT, salary INT, manager_id INT); INSERT INTO employees VALUES (1,'Alice',500,NULL),(2,'Bob',600,1),(3,'Charlie',400,1);",
+                    expected_rows: [["Bob"]],
+                    required_tokens: ["JOIN", "ON", "WHERE"]
+                }
+            ],
+            advanced: [
+                {
+                    id: "sql_a1",
+                    title: "1. ウィンドウ関数（RANK）による部門内給与ランキング",
+                    big_o: "O(N log N)",
+                    description: "employees(id, name, department_id, salary) テーブルから、id, name, department_id, salary に加えて、各部門（department_id）の中で給与（salary）が高い順に順位 dept_rank を付与するSQLを RANK() OVER (...) を使って記述してください。",
+                    io_example: "期待される結果列: id | name | department_id | salary | dept_rank",
+                    hint: "RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS dept_rank を使用します。",
+                    interview_tip: "🇯🇵 面接ポイント：データサイエンスやバックエンド選考で「GROUP BY と ウィンドウ関数の違い（元の行数を保ったまま集計・順位付けできる点）」は頻出質問です。",
+                    starter_code: ["SELECT", "    id,", "    name,", "    department_id,", "    salary,", "    -- ここに RANK() OVER (...) AS dept_rank を記述してください", "FROM employees;"].join("\n"),
+                    solution_code: ["SELECT", "    id,", "    name,", "    department_id,", "    salary,", "    RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS dept_rank", "FROM employees;"].join("\n"),
+                    sql_schema: "CREATE TABLE employees (id INT, name TEXT, department_id INT, salary INT); INSERT INTO employees VALUES (1,'A',10,500),(2,'B',10,400),(3,'C',20,600);",
+                    expected_rows: [[1, "A", 10, 500, 1], [2, "B", 10, 400, 2], [3, "C", 20, 600, 1]],
+                    required_tokens: ["RANK()", "OVER", "PARTITION BY", "ORDER BY"]
+                },
+                {
+                    id: "sql_a2",
+                    title: "2. ウィンドウ関数による累積売上（Running Total）の算出",
+                    big_o: "O(N log N)",
+                    description: "日次売上テーブル daily_sales(sale_date, amount) から、sale_date 昇順での累積売上合計 running_total を SUM(amount) OVER (...) を使って算出してください（出力列：sale_date, amount, running_total）。",
+                    io_example: "2026-11-01 | 100 | 100\n2026-11-02 | 250 | 350",
+                    hint: "SUM(amount) OVER (ORDER BY sale_date ASC) AS running_total を記述します。",
+                    interview_tip: "🇯🇵 面接ポイント：財務会計や売上推移ダッシュボードで必須の「累積和クエリ」です。",
+                    starter_code: ["SELECT", "    sale_date,", "    amount,", "    -- ここに SUM(amount) OVER (...) AS running_total を記述してください", "FROM daily_sales;"].join("\n"),
+                    solution_code: ["SELECT", "    sale_date,", "    amount,", "    SUM(amount) OVER (ORDER BY sale_date ASC) AS running_total", "FROM daily_sales;"].join("\n"),
+                    sql_schema: "CREATE TABLE daily_sales (sale_date TEXT, amount INT); INSERT INTO daily_sales VALUES ('2026-11-01',100),('2026-11-02',250),('2026-11-03',150);",
+                    expected_rows: [["2026-11-01", 100, 100], ["2026-11-02", 250, 350], ["2026-11-03", 150, 500]],
+                    required_tokens: ["SUM", "OVER", "ORDER BY"]
+                }
+            ],
+            expert: [
+                {
+                    id: "sql_e1",
+                    title: "1. CTE（WITH句）と DENSE_RANK による部門内トップ2社員の抽出",
+                    big_o: "O(N log N)",
+                    description: "共通テーブル式 WITH ranked_emp AS (...) と DENSE_RANK() を組み合わせて、各部門（department_id）で給与が上位2位以内（rk <= 2）の社員の id, name, department_id, salary, rk を抽出するSQLを記述してください。",
+                    io_example: "部門10の上位2名と部門20の上位2名を抽出",
+                    hint: "ウィンドウ関数の結果は直接同じ階層の WHERE 句では参照できないため、WITH 句（CTE）でラップしてから外側で WHERE rk <= 2 とします。",
+                    interview_tip: "🇯🇵 面接ポイント：「SQLの論理的評価順序上、SELECT句のウィンドウ関数より先にWHERE句が評価されるため、CTE（WITH句）で一時ビュー化してからフィルタリングしています」と解説すると完璧です！",
+                    starter_code: ["WITH ranked_emp AS (", "    SELECT", "        id, name, department_id, salary,", "        DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rk", "    FROM employees", ")", "-- ここで rk <= 2 の行を SELECT してください", ";"].join("\n"),
+                    solution_code: ["WITH ranked_emp AS (", "    SELECT", "        id, name, department_id, salary,", "        DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rk", "    FROM employees", ")", "SELECT id, name, department_id, salary, rk", "FROM ranked_emp", "WHERE rk <= 2;"].join("\n"),
+                    sql_schema: "CREATE TABLE employees (id INT, name TEXT, department_id INT, salary INT); INSERT INTO employees VALUES (1,'A',10,500),(2,'B',10,400),(3,'C',10,300),(4,'D',20,600);",
+                    expected_rows: [[1, "A", 10, 500, 1], [2, "B", 10, 400, 2], [4, "D", 20, 600, 1]],
+                    required_tokens: ["WITH", "DENSE_RANK()", "OVER", "WHERE"]
+                },
+                {
+                    id: "sql_e2",
+                    title: "2. LAG ウィンドウ関数による前月比売上差分（MoM）の算出",
+                    big_o: "O(N log N)",
+                    description: "月次売上テーブル monthly_revenue(ym, rev) から、ym, rev に加えて、前月の売上 prev_rev（LAG(rev, 1, 0) OVER (ORDER BY ym)）を取得するSQLを記述してください。",
+                    io_example: "2026-09 | 1000 | 0\n2026-10 | 1350 | 1000",
+                    hint: "LAG(rev, 1, 0) OVER (ORDER BY ym ASC) AS prev_rev を使用します。",
+                    interview_tip: "🇯🇵 面接ポイント：自己結合を使わずに LAG() 関数を使うことで、テーブルスキャンを1回に抑えて前月比（MoM）を高速算出できます。",
+                    starter_code: ["SELECT", "    ym,", "    rev,", "    -- ここに LAG(rev, 1, 0) OVER (...) AS prev_rev を記述してください", "FROM monthly_revenue;"].join("\n"),
+                    solution_code: ["SELECT", "    ym,", "    rev,", "    LAG(rev, 1, 0) OVER (ORDER BY ym ASC) AS prev_rev", "FROM monthly_revenue;"].join("\n"),
+                    sql_schema: "CREATE TABLE monthly_revenue (ym TEXT, rev INT); INSERT INTO monthly_revenue VALUES ('2026-09',1000),('2026-10',1350),('2026-11',1500);",
+                    expected_rows: [["2026-09", 1000, 0], ["2026-10", 1350, 1000], ["2026-11", 1500, 1350]],
+                    required_tokens: ["LAG", "OVER", "ORDER BY"]
+                }
+            ]
+        },
+
+        javascript: {
+            beginner: [
+                {
+                    id: "js_b1",
+                    title: "1. 配列の高階関数（filter / reduce）による税込売上集計",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "商品オブジェクト配列 items = [{price: 1000, active: true}, ...] が与えられます。active === true の商品のみを抽出し、税込価格（Math.floor(price * 1.1)）の合計値を返す関数 solve(items) を実装してください。",
+                    io_example: "入力: [{price: 1000, active: true}, {price: 500, active: false}]\n出力: 1100",
+                    hint: "items.filter(x => x.active).reduce((acc, x) => acc + Math.floor(x.price * 1.1), 0) で簡潔に書けます。",
+                    interview_tip: "🇯🇵 面接ポイント：フロントエンド・フルスタック開発では for ループよりも宣言的な filter / map / reduce を使いこなせることが評価されます。",
+                    starter_code: ["function solve(items) {", "    // filter と reduce を使って実装してください", "    return 0;", "}"].join("\n"),
+                    solution_code: ["function solve(items) {", "    return items", "        .filter(item => item.active)", "        .reduce((sum, item) => sum + Math.floor(item.price * 1.1), 0);", "}"].join("\n"),
+                    test_cases: [
+                        { desc: "基本ケース", input: [[{price: 1000, active: true}, {price: 500, active: false}, {price: 2000, active: true}]], expected: 3300 },
+                        { desc: "空配列", input: [[]], expected: 0 }
+                    ]
+                },
+                {
+                    id: "js_b2",
+                    title: "2. アナグラム（文字並び替え一致）判定",
+                    func_name: "solve",
+                    big_o: "O(N log N)",
+                    description: "2つの英単語文字列 s と t がアナグラム（同じ文字を同じ数だけ使って並び替えたもの）であれば true、そうでなければ false を返す関数 solve(s, t) を実装してください。",
+                    io_example: "入力: s = 'listen', t = 'silent' -> 出力: true",
+                    hint: "s.split('').sort().join('') === t.split('').sort().join('') で比較できます。",
+                    interview_tip: "🇯🇵 面接ポイント：ソートによる O(N log N) 解法と、文字カウント配列（26文字）による O(N) 解法の両方を言えるとベストです。",
+                    starter_code: ["function solve(s, t) {", "    // アナグラム判定を実装してください", "    return false;", "}"].join("\n"),
+                    solution_code: ["function solve(s, t) {", "    if (s.length !== t.length) return false;", "    return s.split('').sort().join('') === t.split('').sort().join('');", "}"].join("\n"),
+                    test_cases: [
+                        { desc: "アナグラム一致", input: ["listen", "silent"], expected: true },
+                        { desc: "不一致", input: ["hello", "world"], expected: false }
+                    ]
+                }
+            ],
+            intermediate: [
+                {
+                    id: "js_i1",
+                    title: "1. ネスト配列のフラット化（再帰アルゴリズム）",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "任意の深さにネストされた配列 arr（例：[1, [2, [3, 4], 5]]）を受け取り、1次元に平坦化した配列 [1, 2, 3, 4, 5] を返す関数 solve(arr) を実装してください。",
+                    io_example: "入力: [1, [2, [3, [4]], 5]] -> 出力: [1, 2, 3, 4, 5]",
+                    hint: "Array.isArray(val) で要素が配列か判定して再帰的に結合します。",
+                    interview_tip: "🇯🇵 面接ポイント：Webフロントエンドの技術面接で定番の再帰処理問題です。",
+                    starter_code: ["function solve(arr) {", "    // 再帰または reduce で1次元配列にフラット化してください", "    return [];", "}"].join("\n"),
+                    solution_code: ["function solve(arr) {", "    return arr.reduce((acc, val) => ", "        Array.isArray(val) ? acc.concat(solve(val)) : acc.concat(val), []);", "}"].join("\n"),
+                    test_cases: [
+                        { desc: "多段ネスト", input: [[1, [2, [3, [4]], 5]]], expected: [1, 2, 3, 4, 5] },
+                        { desc: "フラット配列", input: [[10, 20]], expected: [10, 20] }
+                    ]
+                },
+                {
+                    id: "js_i2",
+                    title: "2. 配列のチャンク分割（ページネーション処理）",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "配列 arr とサイズ size が与えられます。配列を size 個ずつの部分配列に分割した2次元配列を返す関数 solve(arr, size) を実装してください。",
+                    io_example: "入力: arr = [1, 2, 3, 4, 5], size = 2 -> 出力: [[1, 2], [3, 4], [5]]",
+                    hint: "for (let i = 0; i < arr.length; i += size) でループし、arr.slice(i, i + size) を push します。",
+                    interview_tip: "🇯🇵 面接ポイント：UIの一覧表示やバッチAPIリクエスト分割で頻繁に使われるユーティリティ関数です。",
+                    starter_code: ["function solve(arr, size) {", "    const res = [];", "    // slice を使って size ごとに分割してください", "    return res;", "}"].join("\n"),
+                    solution_code: ["function solve(arr, size) {", "    const res = [];", "    for (let i = 0; i < arr.length; i += size) {", "        res.push(arr.slice(i, i + size));", "    }", "    return res;", "}"].join("\n"),
+                    test_cases: [
+                        { desc: "端数あり分割", input: [[1, 2, 3, 4, 5], 2], expected: [[1, 2], [3, 4], [5]] },
+                        { desc: "ちょうど分割", input: [[1, 2, 3, 4], 2], expected: [[1, 2], [3, 4]] }
+                    ]
+                }
+            ],
+            advanced: [
+                {
+                    id: "js_a1",
+                    title: "1. オブジェクト配列のグループ化（GroupBy 実装）",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "社員配列 users = [{name: 'A', role: 'SE'}, ...] とキー名 key が与えられます。key の値ごとにオブジェクトをグループ化した連想配列を返す関数 solve(users, key) を実装してください。",
+                    io_example: "入力: [{name:'Ken', role:'SE'}, {name:'Milo', role:'PM'}], 'role'",
+                    hint: "reduce を使い、acc[obj[key]] が未定義なら空配列 [] で初期化して push します。",
+                    interview_tip: "🇯🇵 面接ポイント：REST APIのJSONレスポンスを画面表示用に整形する実務で毎日使うロジックです。",
+                    starter_code: ["function solve(users, key) {", "    // GroupBy を実装してください", "    return {};", "}"].join("\n"),
+                    solution_code: ["function solve(users, key) {", "    return users.reduce((acc, obj) => {", "        const groupKey = obj[key];", "        if (!acc[groupKey]) acc[groupKey] = [];", "        acc[groupKey].push(obj);", "        return acc;", "    }, {});", "}"].join("\n"),
+                    test_cases: [
+                        {
+                            desc: "ロール別グループ化",
+                            input: [[{name: "Ken", role: "SE"}, {name: "Milo", role: "PM"}, {name: "Byte", role: "SE"}], "role"],
+                            expected: { SE: [{name: "Ken", role: "SE"}, {name: "Byte", role: "SE"}], PM: [{name: "Milo", role: "PM"}] }
+                        }
+                    ]
+                },
+                {
+                    id: "js_a2",
+                    title: "2. 検索バーの Debounce（デバウンス）タイムスタンプフィルタ",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "キー入力イベントの時刻リスト timestamps（昇順ミリ秒）と待機時間 wait が与えられます。直前のイベントから wait ミリ秒未満に次の入力が来た場合はキャンセルされ、wait ミリ秒以上空いた時（または最後の入力）のみ発火するとしたとき、実際に発火するイベントの入力時刻リストを返してください。",
+                    io_example: "入力: timestamps = [0, 100, 250, 600], wait = 200 -> 出力: [250, 600]",
+                    hint: "timestamps[i+1] - timestamps[i] >= wait の要素と、末尾の要素を結果リストに入れます。",
+                    interview_tip: "🇯🇵 面接ポイント：検索ボックスのオートコンプリートでAPI負荷を下げる Debounce の仕組みをアルゴリズム化した問題です。",
+                    starter_code: ["function solve(timestamps, wait) {", "    // 発火するイベントの時刻リストを返してください", "    return [];", "}"].join("\n"),
+                    solution_code: ["function solve(timestamps, wait) {", "    if (timestamps.length === 0) return [];", "    const fired = [];", "    for (let i = 0; i < timestamps.length - 1; i++) {", "        if (timestamps[i + 1] - timestamps[i] >= wait) {", "            fired.push(timestamps[i]);", "        }", "    }", "    fired.push(timestamps[timestamps.length - 1]);", "    return fired;", "}"].join("\n"),
+                    test_cases: [
+                        { desc: "連続入力の間引き", input: [[0, 100, 250, 600], 200], expected: [250, 600] },
+                        { desc: "すべて発火", input: [[0, 300, 600], 200], expected: [0, 300, 600] }
+                    ]
+                }
+            ],
+            expert: [
+                {
+                    id: "js_e1",
+                    title: "1. LRU キャッシュ・シミュレーター（Map順序活用）",
+                    func_name: "solve",
+                    big_o: "O(1)",
+                    description: "容量 cap と操作ログ ops（[['put', 'a', 10], ['get', 'a'], ...]）が与えられます。JavaScriptの Map が挿入順を保持する特性を利用して O(1) の LRUキャッシュを実装し、get 操作の結果リストを返してください。",
+                    io_example: "入力: cap = 2, ops = [['put','a',10],['put','b',20],['get','a'],['put','c',30],['get','b']]\n出力: [10, -1]",
+                    hint: "JSの Map は cache.keys().next().value で最も古いキーを O(1) で取得でき、delete して再 set すると最新位置に移動します。",
+                    interview_tip: "🇯🇵 面接ポイント：JavaScriptの Map オブジェクトが内部で挿入順序を保持している仕様を活かした高速実装として高く評価されます。",
+                    starter_code: ["function solve(cap, ops) {", "    const cache = new Map();", "    const results = [];", "    // ops を処理して get の結果を results に追加してください", "    return results;", "}"].join("\n"),
+                    solution_code: ["function solve(cap, ops) {", "    const cache = new Map();", "    const results = [];", "    for (const op of ops) {", "        const [type, k, v] = op;", "        if (type === 'get') {", "            if (!cache.has(k)) {", "                results.push(-1);", "            } else {", "                const val = cache.get(k);", "                cache.delete(k);", "                cache.set(k, val);", "                results.push(val);", "            }", "        } else if (type === 'put') {", "            if (cache.has(k)) cache.delete(k);", "            cache.set(k, v);", "            if (cache.size > cap) {", "                const oldest = cache.keys().next().value;", "                cache.delete(oldest);", "            }", "        }", "    }", "    return results;", "}"].join("\n"),
+                    test_cases: [
+                        {
+                            desc: "LRU動作テスト",
+                            input: [2, [["put", "a", 10], ["put", "b", 20], ["get", "a"], ["put", "c", 30], ["get", "b"], ["get", "c"]]],
+                            expected: [10, -1, 30]
+                        }
+                    ]
+                },
+                {
+                    id: "js_e2",
+                    title: "2. トライ木（Trie / Prefix Tree）による前方一致オートコンプリート",
+                    func_name: "solve",
+                    big_o: "O(N)",
+                    description: "単語辞書リスト words と入力プレフィックス prefix が与えられます。prefix で始まるすべての単語を辞書順（昇順）で最大3件まで返すオートコンプリート関数 solve(words, prefix) を実装してください。",
+                    io_example: "入力: words = ['system', 'syntax', 'sync', 'server', 'sql'], prefix = 'sy'\n出力: ['sync', 'syntax', 'system']",
+                    hint: "words.filter(w => w.startsWith(prefix)).sort().slice(0, 3) で実装できます。",
+                    interview_tip: "🇯🇵 面接ポイント：検索サジェスト機能の実装問題です。大規模データでは Trie（プレフィックス木）を使うことで検索計算量を O(プレフィックス長) にできる点も併せて説明しましょう。",
+                    starter_code: ["function solve(words, prefix) {", "    // startsWith, sort, slice を使って上位3件を返してください", "    return [];", "}"].join("\n"),
+                    solution_code: ["function solve(words, prefix) {", "    return words", "        .filter(w => w.startsWith(prefix))", "        .sort()", "        .slice(0, 3);", "}"].join("\n"),
+                    test_cases: [
+                        { desc: "上位3件サジェスト", input: [["system", "syntax", "sync", "server", "sql", "symlink"], "sy"], expected: ["symlink", "sync", "syntax"] },
+                        { desc: "該当なし", input: [["apple", "banana"], "z"], expected: [] }
+                    ]
+                }
+            ]
+        }
+    };
+
+    let currentLang = 'python';
+    let currentLevel = 'beginner';
+    let currentProblem = null;
+    let currentMode = 'solve';
+    let solvedMap = JSON.parse(localStorage.getItem('lifenote_solved_coding') || '{}');
+
+    let shakyoTargetText = '';
+    let shakyoIndex = 0;
+    let shakyoStartTime = 0;
+
+    function updateSolvedCountHeader() {
+        const count = Object.keys(solvedMap).length;
+        document.getElementById('solvedCountBadge').textContent = `${count} / 32 問`;
+    }
+
+    function selectLanguage(lang) {
+        currentLang = lang;
+        ['python', 'java', 'sql', 'javascript'].forEach(l => {
+            document.getElementById('langBtn_' + l).classList.toggle('active', l === lang);
+        });
+        const extMap = { python: 'solution.py', java: 'Solution.java', sql: 'query.sql', javascript: 'solution.js' };
+        document.getElementById('editorFileName').textContent = extMap[lang] || 'code.txt';
+        populateProblemDropdown();
+    }
+
+    function selectLevel(lv) {
+        currentLevel = lv;
+        ['beginner', 'intermediate', 'advanced', 'expert'].forEach(k => {
+            document.getElementById('lvBtn_' + k).classList.toggle('active', k === lv);
+        });
+        populateProblemDropdown();
+    }
+
+    function populateProblemDropdown() {
+        const list = (PROBLEMS_DB[currentLang] && PROBLEMS_DB[currentLang][currentLevel]) || [];
+        const sel = document.getElementById('problemSelect');
+        sel.innerHTML = list.map((p, idx) => {
+            const mark = solvedMap[p.id] ? '✓ ' : '';
+            return `<option value="${idx}">${mark}${p.title}</option>`;
+        }).join('');
+        loadSelectedProblem();
+        updateSolvedCountHeader();
+    }
+
+    function loadSelectedProblem() {
+        const list = (PROBLEMS_DB[currentLang] && PROBLEMS_DB[currentLang][currentLevel]) || [];
+        const idx = parseInt(document.getElementById('problemSelect').value || '0', 10);
+        currentProblem = list[idx] || list[0];
+        if (!currentProblem) return;
+
+        const lvNames = { beginner: '初級', intermediate: '中級', advanced: '上級', expert: '高級' };
+        document.getElementById('probBadge').textContent = `${currentLang.toUpperCase()} ／ ${lvNames[currentLevel]}`;
+        document.getElementById('probSolvedTag').innerHTML = solvedMap[currentProblem.id]
+            ? '<span style="color:var(--emerald);">✓ Solved (クリア済)</span>'
+            : '<span style="color:var(--text-muted);">未クリア</span>';
+        document.getElementById('probTitle').textContent = currentProblem.title;
+        document.getElementById('probDesc').textContent = currentProblem.description;
+        document.getElementById('probIoExample').textContent = currentProblem.io_example || 'テストケースに基づき入出力を検証します';
+        document.getElementById('probHint').textContent = currentProblem.hint || '';
+        document.getElementById('probInterviewTip').textContent = currentProblem.interview_tip || '';
+        document.getElementById('bigOResult').textContent = '';
+
+        document.getElementById('codeEditor').value = currentProblem.starter_code || '';
+        updateLineNumbers();
+
+        if (currentProblem.test_cases && currentProblem.test_cases[0]) {
+            document.getElementById('customTestInput').value = JSON.stringify(currentProblem.test_cases[0].input);
+        }
+
+        document.getElementById('judgeOutputBox').innerHTML = `
+            <div style="font-size:13px; font-weight:800; color:var(--text-sub);">
+                準備完了：「▶ テスト実行・自動採点」を押すと採点結果が表示されます。
+            </div>
+        `;
+        initShakyoScreen();
+    }
+
+    function checkBigO(selectedO) {
+        if (!currentProblem) return;
+        const expected = currentProblem.big_o || 'O(N)';
+        const resEl = document.getElementById('bigOResult');
+        if (selectedO === expected) {
+            resEl.style.color = 'var(--emerald)';
+            resEl.textContent = `正解です！最適解の時間計算量は ${expected} です。`;
+        } else {
+            resEl.style.color = 'var(--rose)';
+            resEl.textContent = `惜しい！この問題の最適解は ${expected} を目指せます。`;
+        }
+    }
+
+    function showSolutionInEditor() {
+        if (!currentProblem) return;
+        document.getElementById('codeEditor').value = currentProblem.solution_code;
+        updateLineNumbers();
+    }
+
+    function resetEditorCode() {
+        if (!currentProblem) return;
+        document.getElementById('codeEditor').value = currentProblem.starter_code;
+        updateLineNumbers();
+    }
+
+    document.getElementById('codeEditor').addEventListener('keydown', function(e) {
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
+            this.selectionStart = this.selectionEnd = start + 4;
+            updateLineNumbers();
+        } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+            e.preventDefault();
+            runCodeJudge();
+        }
+    });
+
+    function switchPracticeMode(mode) {
+        currentMode = mode;
+        document.getElementById('modeBtn_solve').classList.toggle('active', mode === 'solve');
+        document.getElementById('modeBtn_shakyo').classList.toggle('active', mode === 'shakyo');
+        document.getElementById('editorContainer').style.display = (mode === 'solve') ? 'block' : 'none';
+        document.getElementById('shakyoContainer').style.display = (mode === 'shakyo') ? 'block' : 'none';
+        if (mode === 'shakyo') {
+            initShakyoScreen();
+            document.getElementById('shakyoScreen').focus();
+        }
+    }
+
+    function escapeHtmlSafe(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function initShakyoScreen() {
+        if (!currentProblem) return;
+        shakyoTargetText = String(currentProblem.solution_code || '').trim();
+        shakyoIndex = 0;
+        shakyoStartTime = 0;
+        renderShakyoText();
+    }
+
+    function renderShakyoText() {
+        const donePart = escapeHtmlSafe(shakyoTargetText.slice(0, shakyoIndex));
+        const curChar = shakyoTargetText[shakyoIndex] || '';
+        const curDisplay = (curChar === '\n') ? '↵\n' : (escapeHtmlSafe(curChar) || ' ');
+        const todoPart = escapeHtmlSafe(shakyoTargetText.slice(shakyoIndex + 1));
+
+        document.getElementById('shakyoScreen').innerHTML =
+            `<span class="sh-done">${donePart}</span><span class="sh-cur">${curDisplay}</span><span class="sh-todo">${todoPart}</span>`;
+
+        const pct = shakyoTargetText.length > 0 ? Math.round((shakyoIndex / shakyoTargetText.length) * 100) : 0;
+        let cpm = 0;
+        if (shakyoStartTime > 0 && shakyoIndex > 0) {
+            const elapsedMin = Math.max(0.05, (performance.now() - shakyoStartTime) / 60000);
+            cpm = Math.round(shakyoIndex / elapsedMin);
+        }
+        document.getElementById('shakyoStats').textContent = `速度: ${cpm} CPM ｜ 進捗: ${pct}%`;
+    }
+
+    document.getElementById('shakyoScreen').addEventListener('keydown', (e) => {
+        if (currentMode !== 'shakyo' || !shakyoTargetText) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        const expected = shakyoTargetText[shakyoIndex];
+        if (!expected) return;
+
+        if (e.key === 'Enter' && expected === '\n') {
+            e.preventDefault();
+            if (shakyoStartTime === 0) shakyoStartTime = performance.now();
+            shakyoIndex++;
+            while (shakyoTargetText[shakyoIndex] === ' ') {
+                shakyoIndex++;
+            }
+        } else if (e.key.length === 1 && e.key === expected) {
+            e.preventDefault();
+            if (shakyoStartTime === 0) shakyoStartTime = performance.now();
+            shakyoIndex++;
+        } else {
+            return;
+        }
+
+        renderShakyoText();
+        if (shakyoIndex >= shakyoTargetText.length) {
+            markProblemSolved();
+            recordPracticeCompletion(`[写経完了] ${currentLang.toUpperCase()}: ${currentProblem.title}`);
+            alert('模範コードの写経タイピングが完了しました！草グラフに記録されました。');
+            initShakyoScreen();
+        }
+    });
+
+    function markProblemSolved() {
+        if (!currentProblem || !currentProblem.id) return;
+        solvedMap[currentProblem.id] = true;
+        localStorage.setItem('lifenote_solved_coding', JSON.stringify(solvedMap));
+        document.getElementById('probSolvedTag').innerHTML = '<span style="color:var(--emerald);">✓ Solved (クリア済)</span>';
+        updateSolvedCountHeader();
+        const sel = document.getElementById('problemSelect');
+        if (sel && sel.options[sel.selectedIndex] && !sel.options[sel.selectedIndex].text.startsWith('✓')) {
+            sel.options[sel.selectedIndex].text = '✓ ' + sel.options[sel.selectedIndex].text;
+        }
+    }
+
+    function runCustomInputTest() {
+        if (!currentProblem) return;
+        const rawJson = document.getElementById('customTestInput').value.trim();
+        let parsedArgs = [];
+        try {
+            parsedArgs = JSON.parse(rawJson);
+        } catch (e) {
+            alert('カスタム引数は有効なJSON配列形式で入力してください（例: [[1, 2, 3], 5]）');
+            return;
+        }
+        const userCode = document.getElementById('codeEditor').value;
+        const outBox = document.getElementById('judgeOutputBox');
+
+        if (currentLang === 'python') {
+            fetch("{% url 'api_run_python_code' %}", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+                body: JSON.stringify({
+                    lang: 'python',
+                    code: userCode,
+                    func_name: currentProblem.func_name || 'solve',
+                    test_cases: [{ desc: 'カスタム入力テスト', input: parsedArgs, expected: null }]
+                })
+            }).then(r => r.json()).then(data => {
+                if (!data.ok) {
+                    outBox.innerHTML = `<div style="color:var(--rose); font-weight:800; font-size:13px;">${escapeHtmlSafe(data.error)}</div>`;
+                    return;
+                }
+                const res = (data.results && data.results[0]) || {};
+                outBox.innerHTML = `
+                    <div style="font-size:13px; font-weight:800; color:var(--accent); margin-bottom:6px;">カスタム入力 実行結果（${data.elapsed_ms} ms）</div>
+                    <div style="font-family:ui-monospace,monospace; font-size:12.5px; background:var(--bg-surface); padding:10px; border-radius:10px; border:1px solid var(--border);">
+                        <div>入力引数: <strong>${escapeHtmlSafe(rawJson)}</strong></div>
+                        <div style="margin-top:4px; color:var(--emerald);">戻り値 (Return): <strong>${escapeHtmlSafe(res.actual)}</strong></div>
+                        ${data.stdout ? `<div style="margin-top:4px; color:var(--text-sub);">標準出力 (stdout): ${escapeHtmlSafe(data.stdout)}</div>` : ''}
+                    </div>
+                `;
+            });
+        } else if (currentLang === 'javascript') {
+            try {
+                const fn = new Function(`${userCode}; return ${currentProblem.func_name || 'solve'};`)();
+                const actual = Array.isArray(parsedArgs) ? fn(...parsedArgs) : fn(parsedArgs);
+                outBox.innerHTML = `
+                    <div style="font-size:13px; font-weight:800; color:var(--accent); margin-bottom:6px;">JavaScript カスタム実行結果</div>
+                    <div style="font-family:ui-monospace,monospace; font-size:12.5px; background:var(--bg-surface); padding:10px; border-radius:10px; border:1px solid var(--border);">
+                        <div>入力引数: <strong>${escapeHtmlSafe(rawJson)}</strong></div>
+                        <div style="margin-top:4px; color:var(--emerald);">戻り値 (Return): <strong>${escapeHtmlSafe(JSON.stringify(actual))}</strong></div>
+                    </div>
+                `;
+            } catch (err) {
+                outBox.innerHTML = `<div style="color:var(--rose); font-weight:800; font-size:13px;">JS実行エラー: ${escapeHtmlSafe(err.message)}</div>`;
+            }
+        } else {
+            runCodeJudge();
+        }
+    }
+
+    function runCodeJudge() {
+        if (!currentProblem) return;
+        if (currentMode === 'shakyo') {
+            switchPracticeMode('solve');
+        }
+        const userCode = document.getElementById('codeEditor').value;
+        const outBox = document.getElementById('judgeOutputBox');
+        outBox.innerHTML = `<div style="font-size:13px; font-weight:700; color:var(--accent);">テストケースを実行・検証しています...</div>`;
+
+        if (currentLang === 'python' || (currentLang === 'sql' && currentProblem.sql_schema)) {
+            fetch("{% url 'api_run_python_code' %}", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+                body: JSON.stringify({
+                    lang: currentLang,
+                    code: userCode,
+                    func_name: currentProblem.func_name || 'solve',
+                    test_cases: currentProblem.test_cases || [],
+                    sql_schema: currentProblem.sql_schema || null,
+                    expected_rows: currentProblem.expected_rows || []
+                })
+            }).then(r => r.json()).then(data => {
+                if (!data.ok) {
+                    outBox.innerHTML = `<div style="color:var(--rose); font-weight:800; font-size:13px; white-space:pre-wrap;">${escapeHtmlSafe(data.error)}</div>`;
+                    return;
+                }
+                renderTestResults(data.all_passed, data.results, data.elapsed_ms, data.stdout);
+            }).catch(err => {
+                outBox.innerHTML = `<div style="color:var(--rose); font-weight:800; font-size:13px;">通信エラー: ${escapeHtmlSafe(err.message)}</div>`;
+            });
+        } else if (currentLang === 'javascript' && currentProblem.test_cases) {
+            try {
+                const startT = performance.now();
+                const fn = new Function(`${userCode}; return ${currentProblem.func_name || 'solve'};`)();
+                const results = [];
+                let allPassed = true;
+                (currentProblem.test_cases || []).forEach((tc, idx) => {
+                    const argsCopy = JSON.parse(JSON.stringify(tc.input));
+                    const actual = Array.isArray(argsCopy) ? fn(...argsCopy) : fn(argsCopy);
+                    const passed = JSON.stringify(actual) === JSON.stringify(tc.expected);
+                    if (!passed) allPassed = false;
+                    results.push({
+                        case_num: idx + 1,
+                        desc: tc.desc,
+                        passed: passed,
+                        expected: JSON.stringify(tc.expected),
+                        actual: JSON.stringify(actual)
+                    });
+                });
+                const ms = (performance.now() - startT).toFixed(2);
+                renderTestResults(allPassed, results, ms, "");
+            } catch (err) {
+                outBox.innerHTML = `<div style="color:var(--rose); font-weight:800; font-size:13px;">JavaScript 実行エラー: ${escapeHtmlSafe(err.message)}</div>`;
+            }
+        } else {
+            const reqTokens = currentProblem.required_tokens || [];
+            const openBraces = (userCode.match(/\{/g) || []).length;
+            const closeBraces = (userCode.match(/\}/g) || []).length;
+            const braceBalanced = (openBraces === closeBraces);
+
+            const results = [];
+            if (currentLang === 'java') {
+                results.push({
+                    case_num: 1,
+                    desc: "Java ブロック括弧 { } の構文バランス検証",
+                    passed: braceBalanced && openBraces >= 2,
+                    expected: "Balanced {}",
+                    actual: braceBalanced ? `OK (${openBraces} pairs)` : "括弧の数が不一致"
+                });
+            }
+            reqTokens.forEach(tok => {
+                const ok = userCode.toLowerCase().includes(tok.toLowerCase());
+                results.push({
+                    case_num: results.length + 1,
+                    desc: `必須API・構文要素の実装確認: ${tok}`,
+                    passed: ok,
+                    expected: `Contains '${tok}'`,
+                    actual: ok ? '実装済' : '未記述'
+                });
+            });
+            const allPassed = results.every(r => r.passed);
+            renderTestResults(allPassed, results, 1.4, "");
+        }
+    }
+
+    function renderTestResults(allPassed, results, elapsedMs, stdoutStr) {
+        const outBox = document.getElementById('judgeOutputBox');
+        const headerHtml = allPassed
+            ? `<div style="color:var(--emerald); font-size:15px; font-weight:900; margin-bottom:10px;">All Test Cases Passed! （実行時間: ${elapsedMs} ms）— 草グラフ＆クリア済みに記録されました！</div>`
+            : `<div style="color:var(--rose); font-size:14.5px; font-weight:800; margin-bottom:10px;">一部のテストケースが未通過です。出力を確認してください。</div>`;
+
+        const rowsHtml = (results || []).map(r => `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 12px; background:var(--bg-surface); border:1px solid var(--border); border-radius:9px; margin-bottom:6px; font-size:12px;">
+                <div>
+                    <strong style="color:${r.passed ? 'var(--emerald)' : 'var(--rose)'};">${r.passed ? 'PASS' : 'FAIL'}</strong>
+                    <span style="margin-left:8px; font-weight:700;">${escapeHtmlSafe(r.desc)}</span>
+                </div>
+                <div style="font-family:ui-monospace,monospace; color:var(--text-sub);">
+                    期待値: <strong>${escapeHtmlSafe(r.expected)}</strong> ｜ 結果: <strong>${escapeHtmlSafe(r.actual)}</strong>
+                </div>
+            </div>
+        `).join('');
+
+        const stdoutHtml = stdoutStr
+            ? `<div style="margin-top:8px; padding:8px 10px; background:var(--bg-surface); border-radius:8px; font-family:ui-monospace,monospace; font-size:11.5px; color:var(--text-sub);">stdout: ${escapeHtmlSafe(stdoutStr)}</div>`
+            : '';
+
+        outBox.innerHTML = headerHtml + rowsHtml + stdoutHtml;
+
+        if (allPassed && currentProblem) {
+            markProblemSolved();
+            recordPracticeCompletion(`${currentLang.toUpperCase()} [${currentLevel}] ${currentProblem.title}`);
+        }
+    }
+
+    function recordPracticeCompletion(titleStr) {
+        fetch("{% url 'api_record_practice' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+            body: JSON.stringify({
+                mode: 'Coding',
+                title: titleStr,
+                summary: `全テストケース合格（Big-O: ${currentProblem.big_o || 'O(N)'}）`
+            })
+        });
+    }
+
+    function openAiGeneratorModal() {
+        document.getElementById('aiGenModal').classList.add('open');
+        document.getElementById('aiTopicInput').focus();
+    }
+
+    function closeAiGeneratorModal() {
+        document.getElementById('aiGenModal').classList.remove('open');
+    }
+
+    function submitAiProblemGeneration() {
+        const topic = document.getElementById('aiTopicInput').value.trim() || 'アルゴリズム演習';
+        const apiKey = document.getElementById('aiKeyInput').value.trim();
+        const btn = document.getElementById('aiGenSubmitBtn');
+        btn.textContent = '生成中...';
+        btn.disabled = true;
+
+        fetch("{% url 'api_generate_coding_problem' %}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+            body: JSON.stringify({
+                lang: currentLang,
+                level: currentLevel,
+                topic: topic,
+                api_key: apiKey
+            })
+        }).then(r => r.json()).then(data => {
+            btn.textContent = 'この条件で問題を生成する';
+            btn.disabled = false;
+            closeAiGeneratorModal();
+
+            if (data.ok && data.problem) {
+                const p = data.problem;
+                p.id = 'ai_' + Date.now();
+                if (!PROBLEMS_DB[currentLang][currentLevel]) {
+                    PROBLEMS_DB[currentLang][currentLevel] = [];
+                }
+                PROBLEMS_DB[currentLang][currentLevel].unshift(p);
+                populateProblemDropdown();
+                document.getElementById('judgeOutputBox').innerHTML =
+                    `<div style="color:var(--emerald); font-weight:800; font-size:13.5px;">新しい問題「${escapeHtmlSafe(p.title)}」を作成してセットしました！</div>`;
+            } else {
+                alert('問題の作成に失敗しました: ' + (data.error || ''));
+            }
+        }).catch(err => {
+            btn.textContent = 'この条件で問題を生成する';
+            btn.disabled = false;
+            alert('通信エラーが発生しました: ' + err.message);
+        });
+    }
+
+    let examSec = 30 * 60;
+    let examInterval = null;
+
+    function renderExamTimer() {
+        const m = String(Math.floor(examSec / 60)).padStart(2, '0');
+        const s = String(examSec % 60).padStart(2, '0');
+        document.getElementById('examTimerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleExamTimer() {
+        const btn = document.getElementById('examTimerBtn');
+        if (examInterval) {
+            clearInterval(examInterval);
+            examInterval = null;
+            btn.textContent = '再開';
+        } else {
+            btn.textContent = '停止';
+            examInterval = setInterval(() => {
+                if (examSec > 0) {
+                    examSec--;
+                    renderExamTimer();
+                } else {
+                    clearInterval(examInterval);
+                    examInterval = null;
+                    btn.textContent = '開始';
+                    alert('コーディング試験の制限時間が終了しました！');
+                }
+            }, 1000);
+        }
+    }
+
+    function resetExamTimer(mins) {
+        if (examInterval) { clearInterval(examInterval); examInterval = null; }
+        examSec = mins * 60;
+        document.getElementById('examTimerBtn').textContent = '開始';
+        renderExamTimer();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        populateProblemDropdown();
+    });
+</script>
+
+</body>
+</html>
